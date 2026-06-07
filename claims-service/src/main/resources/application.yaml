@@ -2,6 +2,23 @@ spring:
   application:
     name: claims-service
 
+  datasource:
+    url: jdbc:postgresql://localhost:5432/claims_db?options=-c%20TimeZone=Asia/Kolkata
+    username: claims_user
+    password: claims_password
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+#      ddl-auto: validate
+      ddl-auto: none
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+      jdbc:
+        time_zone: Asia/Kolkata
+
 server:
   port: 8081
 
